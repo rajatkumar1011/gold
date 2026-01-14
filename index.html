@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gold Price Tracker - India</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #f8f9fa;
+        }
+        .google-card {
+            box-shadow: 0 1px 2px 0 rgba(60,64,67,0.3), 0 1px 3px 1px rgba(60,64,67,0.15);
+            border-radius: 8px;
+            background: white;
+            transition: box-shadow 0.2s;
+        }
+        .google-card:hover {
+            box-shadow: 0 1px 3px 0 rgba(60,64,67,0.3), 0 4px 8px 3px rgba(60,64,67,0.15);
+        }
+        .trend-up {
+            color: #137333;
+            background-color: #e6f4ea;
+        }
+        .trend-down {
+            color: #a50e0e;
+            background-color: #fce8e6;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 min-h-screen flex flex-col items-center py-10 px-4">
+
+    <!-- Header -->
+    <header class="mb-8 text-center">
+        <h1 class="text-3xl font-bold text-gray-800 flex items-center justify-center gap-2">
+            <i data-lucide="coins" class="text-yellow-500 w-8 h-8"></i>
+            Gold Price Tracker
+        </h1>
+        <p class="text-gray-500 mt-2 text-sm">Real-time tracking source: Google Search</p>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="w-full max-w-md space-y-6">
+
+        <!-- Google Style Widget Card -->
+        <div class="google-card p-6 border-t-4 border-yellow-400 relative overflow-hidden">
+            <div class="flex justify-between items-start mb-2">
+                <div>
+                    <h2 class="text-lg text-gray-600 font-medium">Gold Price (24K)</h2>
+                    <p class="text-xs text-gray-400">10 Grams • India (Market Snapshot)</p>
+                </div>
+                <img src="https://www.gstatic.com/images/branding/googlelogo/svg/googlelogo_clr_74x24px.svg" alt="Google" class="h-6 opacity-50">
+            </div>
+
+            <div class="mt-2">
+                <!-- Price Display -->
+                <div class="flex items-baseline gap-1">
+                    <span class="text-4xl font-light text-gray-900">₹1,43,140.00</span>
+                    <span class="text-gray-500 text-sm">INR</span>
+                </div>
+
+                <!-- Mock Trend Indicator -->
+                <div class="flex items-center gap-2 mt-2">
+                    <span class="trend-up px-2 py-0.5 rounded text-sm font-medium flex items-center">
+                        <i data-lucide="trending-up" class="w-4 h-4 mr-1"></i>
+                        +0.37%
+                    </span>
+                    <span class="text-xs text-gray-400">Today</span>
+                </div>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-gray-100">
+                <p class="text-xs text-gray-500 mb-3">
+                    *Market rates fluctuate continuously. This is a snapshot value. Use the button below to see the live search element.
+                </p>
+                <a href="https://www.google.co.in/search?q=gold+price+10gm+india" target="_blank" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-2.5 px-4 rounded-full flex items-center justify-center gap-2 transition-colors shadow-sm">
+                    <i data-lucide="search" class="w-4 h-4"></i>
+                    Track Live on Google
+                </a>
+            </div>
+        </div>
+
+        <!-- Calculator Card -->
+        <div class="google-card p-6">
+            <h3 class="text-gray-800 font-medium mb-4 flex items-center gap-2">
+                <i data-lucide="calculator" class="w-5 h-5 text-gray-400"></i>
+                Quick Calculator
+            </h3>
+            
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-xs font-medium text-gray-500 uppercase mb-1">Quantity (Grams)</label>
+                    <input type="number" id="gramsInput" value="10" class="w-full p-2 border border-gray-300 rounded focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-all" placeholder="Enter grams">
+                </div>
+                
+                <div class="bg-gray-50 p-3 rounded border border-gray-200 flex justify-between items-center">
+                    <span class="text-gray-600 font-medium">Estimated Cost:</span>
+                    <span id="calculatedPrice" class="text-xl font-bold text-gray-800">₹1,43,140.00</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Stats Grid -->
+        <div class="grid grid-cols-2 gap-4">
+            <div class="bg-white p-4 rounded-lg shadow-sm border border-gray-100 text-center">
+                <p class="text-xs text-gray-500 mb-1">22K Price (Approx)</p>
+                <p class="font-medium text-gray-800">₹1,31,210</p>
+            </div>
+            <div class="bg-white p-4 rounded-lg shadow-sm border border-gray-100 text-center">
+                <p class="text-xs text-gray-500 mb-1">1 Gram (24K)</p>
+                <p class="font-medium text-gray-800">₹14,314</p>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="mt-12 text-center text-xs text-gray-400">
+        <p>Data provided for informational purposes only.</p>
+        <p>Values based on market averages for Jan 2026.</p>
+    </footer>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // Snapshot Price Base (10g 24K)
+        const basePrice10g = 143140; 
+        const pricePerGram = basePrice10g / 10;
+
+        const gramsInput = document.getElementById('gramsInput');
+        const calculatedPriceDisplay = document.getElementById('calculatedPrice');
+
+        function updatePrice() {
+            const grams = parseFloat(gramsInput.value) || 0;
+            const total = grams * pricePerGram;
+            
+            // Format to Indian Rupee Currency Style
+            const formatter = new Intl.NumberFormat('en-IN', {
+                style: 'currency',
+                currency: 'INR',
+                minimumFractionDigits: 2
+            });
+
+            calculatedPriceDisplay.textContent = formatter.format(total);
+        }
+
+        // Event Listener
+        gramsInput.addEventListener('input', updatePrice);
+    </script>
+</body>
+</html>
